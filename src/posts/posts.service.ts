@@ -6,8 +6,7 @@ import { CreatePostDto } from './dto/create-post.dto';
 import { Post } from './entities/post.entity';
 import { User } from '../users/entities/user.entity';
 import { CACHE_KEY } from '../system/constants';
-
-// const CACHE_KEY = 'all_posts';
+import { CreateUserDto } from '../users/dto/create-user.dto';
 
 @Injectable()
 export class PostsService {
@@ -19,28 +18,32 @@ export class PostsService {
   ) {}
 
   async create(userId: number, dto: CreatePostDto) {
+    const cacheKey = `${CACHE_KEY}:${userId}`;
+
     const post = this.postsRepository.create({
       ...dto,
-      user: { id: userId } as User, // зв'язок через userId
+      user: { id: userId } as User,
     });
     const savedPost = this.postsRepository.save(post);
-    await this.cacheManager.del(CACHE_KEY);
+    await this.cacheManager.del(cacheKey);
 
     return savedPost;
   }
 
-  async findAll() {
-    const cached = await this.cacheManager.get(CACHE_KEY);
+  async findAll(userId: CreateUserDto['id']) {
+    const cacheKey = `${CACHE_KEY}:${userId}`;
+    const cached = await this.cacheManager.get(cacheKey);
 
     if (cached) {
       return cached;
     }
 
     const posts = await this.postsRepository.find({
+      where: userId ? { user: { id: userId } } : {},
       relations: ['user'],
       order: { createdAt: 'DESC' },
     });
-    await this.cacheManager.set(CACHE_KEY, posts);
+    await this.cacheManager.set(cacheKey, posts);
 
     return posts;
   }

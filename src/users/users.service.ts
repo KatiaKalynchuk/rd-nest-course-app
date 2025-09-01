@@ -30,8 +30,4 @@ export class UsersService {
 
     return user;
   }
-
-  async findById(id: number) {
-    return this.usersRepository.findOneBy({ id });
-  }
 }

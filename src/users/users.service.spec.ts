@@ -8,9 +8,8 @@ import { mockUser } from '../../test/test-data';
 
 describe('UsersService', () => {
   let service: UsersService;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   let repo: Repository<User>;
-
-  // const usersArray = [mockUser];
 
   beforeEach(async () => {
     const module: TestingModule = await Test.createTestingModule({

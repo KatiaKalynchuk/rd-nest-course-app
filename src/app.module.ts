@@ -22,20 +22,6 @@ import { DatabaseModule } from './database/database.module';
         ttl: configService.get('REDIS_TTL_SECONDS'),
       }),
     }),
-    // CacheModule.registerAsync<RedisClientOptions>({
-    //   isGlobal: true,
-    //   imports: [ConfigModule],
-    //   inject: [ConfigService],
-    //   useFactory: (configService: ConfigService) => ({
-    //     store: await redisStore({
-    //       socket: {
-    //         host: configService.get('REDIS_HOST'),
-    //         port: configService.get('REDIS_PORT'),
-    //       },
-    //       ttl: 5, // дефолтний TTL (секунди)
-    //     }),
-    //   }),
-    // }),
     DatabaseModule,
     UsersModule,
     PostsModule,

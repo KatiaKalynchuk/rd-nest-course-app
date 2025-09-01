@@ -1,11 +1,11 @@
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { UsersService } from '../users/users.service';
+import { JwtService } from '@nestjs/jwt';
+import { ConfigService } from '@nestjs/config';
 import * as bcrypt from 'bcrypt';
+import { UsersService } from '../users/users.service';
 import { plainToInstance } from 'class-transformer';
 import { LoginAuthDto } from './dto/login-auth.dto';
 import { TokenPayload } from '../types';
-import { JwtService } from '@nestjs/jwt';
-import { ConfigService } from '@nestjs/config';
 import { CreateUserDto } from '../users/dto/create-user.dto';
 import { JWT_ACCESS_EXPIRES_IN } from '../system/constants';
 

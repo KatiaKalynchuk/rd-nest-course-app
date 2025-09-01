@@ -5,11 +5,12 @@ import { Post } from './entities/post.entity';
 import { Repository } from 'typeorm';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Cache } from 'cache-manager';
-import { mockPost } from '../../test/test-data';
+import { mockPost, mockUser } from '../../test/test-data';
 import { CACHE_KEY } from '../system/constants';
 
 describe('PostsService', () => {
   let service: PostsService;
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   let repo: Repository<Post>;
   let cache: Cache;
 
@@ -42,14 +43,14 @@ describe('PostsService', () => {
   });
 
   it('should return posts and set cache', async () => {
-    const posts = await service.findAll();
+    const posts = await service.findAll(1);
     expect(posts).toEqual([mockPost]);
     expect(cache.set).toHaveBeenCalled();
   });
 
   it('should create post and invalidate cache', async () => {
-    const post = await service.create(1, { text: 'Evil Is Evil.' });
+    const post = await service.create(mockUser.id, { text: 'Evil Is Evil.' });
     expect(post).toEqual(mockPost);
-    expect(cache.del).toHaveBeenCalledWith(CACHE_KEY);
+    expect(cache.del).toHaveBeenCalledWith(`${CACHE_KEY}:${mockUser.id}`);
   });
 });

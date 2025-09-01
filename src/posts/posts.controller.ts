@@ -5,18 +5,21 @@ import {
   Get,
   UseGuards,
   Req,
+  Query,
 } from '@nestjs/common';
 import { ApiBody, ApiOperation, ApiBearerAuth, ApiTags } from '@nestjs/swagger';
 import { PostsService } from './posts.service';
 import { CreatePostDto } from './dto/create-post.dto';
 import { JwtAuthGuard } from '../guards/jwt-auth.guard';
+import { CreateUserDto } from '../users/dto/create-user.dto';
 
 @ApiTags('posts')
+@UseGuards(JwtAuthGuard)
 @Controller('posts')
 export class PostsController {
   constructor(private postsService: PostsService) {}
 
-  @UseGuards(JwtAuthGuard)
+  // @UseGuards(JwtAuthGuard)
   @ApiBearerAuth('access-token')
   @ApiOperation({ summary: 'Create post' })
   @ApiBody({ type: CreatePostDto })
@@ -27,7 +30,7 @@ export class PostsController {
 
   @ApiOperation({ summary: 'Get all posts' })
   @Get()
-  async list() {
-    return this.postsService.findAll();
+  async list(@Query('userId') userId: CreateUserDto['id']) {
+    return this.postsService.findAll(userId);
   }
 }
